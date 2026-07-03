@@ -2,8 +2,9 @@
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KcalBot — счётчик калорий</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F0EEE6">
+<title>Chrysalis — счётчик калорий</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -15,6 +16,18 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
+<script>
+/* Режим мини-аппы включаем до отрисовки страницы — иначе демо-обвязка
+   (внешнее поле с рамкой телефона) мигает на долю секунды при загрузке */
+(function () {
+  try {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if ((tg && tg.initData) || /[?&]app=1/.test(location.search)) {
+      document.body.classList.add('tg-app');
+    }
+  } catch (e) {}
+})();
+</script>
 
 <!-- ─── SVG-спрайт иконок ─── -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -101,7 +114,7 @@
 </svg>
 
 <div class="concept-note">
-  <h1>KcalBot</h1>
+  <h1>Chrysalis</h1>
   <p>Дизайн-концепт счётчика калорий для Telegram Mini App. Расширенная версия: AI-логинг, рецепты, активность, микронутриенты и больше.</p>
   <span class="tag">Нажмите на сплеш, чтобы начать</span>
 </div>
@@ -117,7 +130,7 @@
         <svg width="112" height="112" viewBox="0 0 96 96"><circle class="arc" cx="48" cy="48" r="42" stroke-width="4"/></svg>
         <div class="leaf"><svg class="bfly-logo" viewBox="0 0 64 64" width="72" height="72"><g class="wing wing-l"><use href="#bfly-wing"/></g><g class="wing wing-r"><use href="#bfly-wing" transform="translate(64 0) scale(-1 1)"/></g><use href="#bfly-body"/></svg></div>
       </div>
-      <div class="wordmark">KcalBot</div>
+      <div class="wordmark">Chrysalis</div>
       <div class="tagline">Считай легко. Живи вкусно.</div>
       <div class="splash-rule"><i></i><svg class="icon"><use href="#i-leaf"/></svg><i></i></div>
       <div class="splash-feats">
@@ -135,7 +148,7 @@
   <div class="onb hidden" id="onb">
     <div class="onb-brand">
       <svg class="bfly-logo" viewBox="0 0 64 64" width="24" height="24"><use href="#i-bfly"/></svg>
-      <span>KcalBot</span>
+      <span>Chrysalis</span>
     </div>
     <div class="onb-prog"><i class="on"></i><i></i><i></i><i></i></div>
 
@@ -429,7 +442,7 @@
       <p class="scheme-desc" id="schemeDesc"></p>
     </div>
     <button class="cta" id="fastBtn" onclick="toggleFast()">Начать голодание</button>
-    <p class="hint">Выберите схему и запустите таймер. KcalBot покажет, сколько осталось до окна еды.</p>
+    <p class="hint">Выберите схему и запустите таймер. Chrysalis покажет, сколько осталось до окна еды.</p>
     <div class="fast-info" id="fastInfo" onclick="if(event.target===this)toggleFastInfo()">
       <div class="fi-card" role="dialog" aria-label="Об интервальном голодании">
         <button class="fi-x" onclick="toggleFastInfo()" aria-label="Закрыть"><svg class="icon sm"><use href="#i-x"/></svg></button>
@@ -437,7 +450,7 @@
         <p>Вы чередуете окно голодания и окно питания. В часы голодания организм исчерпывает запасы глюкозы и активнее использует жир как источник энергии.</p>
         <ul>
           <li>Первая цифра схемы — часы голодания, вторая — длительность окна еды.</li>
-          <li>Пейте воду, чай и кофе без сахара — они не п��ерывают голодание.</li>
+          <li>Пейте воду, чай и кофе без сахара — они не п����ерывают голодание.</li>
           <li>Начинайте с мягкой схемы и постепенно увеличивайте окно голодания.</li>
         </ul>
       </div>

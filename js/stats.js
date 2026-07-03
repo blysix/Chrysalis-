@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════
-   KcalBot — stats.js
+   Chrysalis — stats.js
    Статистика v2: график и метрики считаются из реальных данных:
    сегодня — из дневника (STATE), прошлые дни — из истории (HISTORY).
    Плюс экран достижений.
@@ -137,12 +137,42 @@ function renderAchievements() {
     else if (score >= 60) sd.textContent = 'Хороший день. Добавьте воды или немного активности.';
     else sd.textContent = 'Есть куда расти — начните с стакана воды и прогулки.';
   }
+  refreshBadges();
   const grid = document.getElementById('badgeGrid');
   if (grid) grid.innerHTML = BADGES.map(b =>
-    '<div class="badge ' + (b.earned ? 'earned' : 'locked') + '">' +
+    '<div class="badge ' + (badgeGot(b) ? 'earned' : 'locked') + '">' +
     '<div class="b-ic"><svg class="icon"><use href="#' + b.ic + '"/></svg></div>' +
     '<div class="b-n">' + b.n + '</div><div class="b-d">' + b.d + '</div></div>'
   ).join('');
-  const earned = BADGES.filter(b => b.earned).length;
+  const earned = BADGES.filter(badgeGot).length;
   setText('badgeCount', earned + ' из ' + BADGES.length);
+}
+
+/* ─── Живые бейджи: считаются из реальных данных и, однажды получившись,
+   остаются навсегда (хранятся в STATE.badges). ─── */
+function badgeGot(b) {
+  return !!(STATE.badges && STATE.badges[b.n]);
+}
+function refreshBadges() {
+  if (!STATE.badges || typeof STATE.badges !== 'object') STATE.badges = {};
+  let todayProt = 0;
+  STATE.meals.forEach(m => m.items.forEach(it => { todayProt += it.p || 0; }));
+  const streakMax = Math.max(STATE.streak || 0, STATE.bestStreak || 0);
+  const wlog = (Array.isArray(STATE.weightLog) ? STATE.weightLog : []).slice().sort((a, b) => (a.d < b.d ? -1 : 1));
+  const cond = {
+    'Первый день': STATE.meals.some(m => m.items.length) || (typeof HISTORY !== 'undefined' && HISTORY.length > 0),
+    '7 дней подряд': streakMax >= 7,
+    'Гидратация': STATE.water >= (STATE.waterGoal || 8),
+    'Белковый день': todayProt >= 150,
+    'Месяц в цели': streakMax >= 30,
+    'Минус 5 кг': wlog.length >= 2 && wlog[wlog.length - 1].w - wlog[0].w <= -5,
+    'Ранняя пташка': !!STATE.earlyBird,
+    'Спортсмен': (STATE.workoutsTotal || 0) >= 10,
+    'Гурман': typeof RECIPES !== 'undefined' && RECIPES.filter(r => r.tag === 'Моё').length >= 20,
+  };
+  let changed = false;
+  BADGES.forEach(b => {
+    if (cond[b.n] && !STATE.badges[b.n]) { STATE.badges[b.n] = true; changed = true; }
+  });
+  if (changed && typeof saveAppState === 'function') saveAppState();
 }

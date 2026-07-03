@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ═══════════════════════════════════════════════════════════════
-   KcalBot — бот-напоминалка для дневника питания.
+   Chrysalis — бот-напоминалка для дневника питания.
 
    Zero-dependency: только Node.js 18+ (встроенный fetch).
    Никаких npm install — просто `node bot.js`.
@@ -213,7 +213,7 @@ async function poll() {
   if (WEBAPP_URL) {
     await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Дневник', web_app: { url: WEBAPP_URL } } });
   }
-  console.log('KcalBot запущен как @' + me.result.username + ' (' + tzLabel() + ')');
+  console.log('Chrysalis запущен как @' + me.result.username + ' (' + tzLabel() + ')');
   setInterval(tickReminders, 30 * 1000);
   poll();
 })();

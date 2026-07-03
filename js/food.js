@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════
-   KcalBot — food.js
+   Chrysalis — food.js
    Поиск продуктов, выбор порции, добавление в дневник + AI-распознавание.
    ══════════════════════════════════════════════════════ */
 
@@ -50,7 +50,15 @@ function renderFoods() {
       '<div class="ask-ai">Не нашли то, что нужно? <b onclick="askAssistant()">Спросите помощника</b></div>'
     : '';
   if (!list.length) {
-    wrap.innerHTML = '<div class="empty-state"><svg class="icon"><use href="#i-search"/></svg><p>Ничего не найдено в локальной базе.<br>Поищите в интернете или опишите еду помощнику — он оценит калории сам.</p></div>' + offBtn;
+    // Пустое состояние — своё для каждой вкладки, а не общее «ничего не найдено»
+    let ic = 'i-search';
+    let msg = 'Ничего не найдено в локальной базе.<br>Поищите в интернете или опишите еду помощнику — он оценит калории сам.';
+    if (!curQuery.trim()) {
+      if (curTab === 'fav') { ic = 'i-star'; msg = 'В избранном пока пусто.<br>Отмечайте продукты звёздочкой — они соберутся здесь.'; }
+      else if (curTab === 'recent') { ic = 'i-clock'; msg = 'Здесь появятся продукты,<br>которые вы недавно добавляли в дневник.'; }
+      else if (curTab === 'mine') { ic = 'i-plus'; msg = 'Здесь появятся ваши продукты —<br>найденные в интернете, по штрих-коду или через помощника.'; }
+    }
+    wrap.innerHTML = '<div class="empty-state"><svg class="icon"><use href="#' + ic + '"/></svg><p>' + msg + '</p></div>' + offBtn;
     initAnimatedFoods();
     return;
   }
@@ -102,6 +110,8 @@ function toggleFav(i, btn) {
   FOODS[i].fav = !FOODS[i].fav;
   btn.classList.toggle('on', FOODS[i].fav);
   toast(FOODS[i].fav ? 'Добавлено в избранное' : 'Убрано из избранного');
+  // Звёздочка не меняет STATE, поэтому сохраняем явно — иначе пропадёт при перезагрузке
+  if (typeof saveAppState === 'function') saveAppState();
 }
 function setTab(t, btn) {
   curTab = t;
@@ -226,6 +236,9 @@ function addToDiary() {
     f: Math.round((curFood.f || 0) * km * 10) / 10,
     c: Math.round((curFood.c || 0) * km * 10) / 10,
   });
+  // Продукт попадает в «Недавние»; «Ранняя пташка» — завтрак до 9 утра
+  curFood.recent = true;
+  if (curMeal === 'Завтрак' && new Date().getHours() < 9) STATE.earlyBird = true;
   toast(curFood.n + ' · ' + label + ' → ' + curMeal + ' (+' + kcal + ' ккал)');
   go('dash');
 }

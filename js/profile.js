@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════
-   KcalBot — profile.js
+   Chrysalis — profile.js
    Экран профиля, подключённый к состоянию и localStorage:
    имя/аватар (Telegram), живой стрик, цели с перерисовкой дашборда,
    редактируемые цели по дням недели и персистентный тумблер напоминаний.
@@ -11,7 +11,7 @@ function profileName() {
     const u = tgApp() && tgApp().initDataUnsafe && tgApp().initDataUnsafe.user;
     if (u && (u.first_name || u.username)) return u.first_name || u.username;
   } catch (e) {}
-  return '4four';
+  return 'Гость';
 }
 
 function renderProfile() {

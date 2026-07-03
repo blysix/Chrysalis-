@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════
-   KcalBot — cloud.js
+   Chrysalis — cloud.js
    Синхронизация с Telegram CloudStorage: дневник, свои продукты
    и рецепты привязываются к Telegram-аккаунту и переезжают между
    устройствами. Вне Telegram модуль тихо выключается — остаётся
@@ -20,6 +20,8 @@ const CLOUD_NAMES = {
   day: 'kcalbot:v1:day',
   foods: 'kcalbot:v1:foods',
   recipes: 'kcalbot:v1:recipes',
+  history: 'kcalbot:v1:history',
+  flags: 'kcalbot:v1:flags',
 };
 const CLOUD_TS_KEY = 'kcalbot:v1:ts';
 
@@ -123,6 +125,8 @@ function cloudSaveNow() {
       day: localStorage.getItem(CLOUD_NAMES.day) || '',
       foods: localStorage.getItem(CLOUD_NAMES.foods) || '',
       recipes: localStorage.getItem(CLOUD_NAMES.recipes) || '',
+      history: localStorage.getItem(CLOUD_NAMES.history) || '',
+      flags: localStorage.getItem(CLOUD_NAMES.flags) || '',
     };
   } catch (e) { return; }
   const stamp = JSON.stringify(payload);

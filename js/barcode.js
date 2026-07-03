@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════
-   KcalBot — barcode.js
+   Chrysalis — barcode.js
    Реальный сканер штрих-кодов + поиск в Open Food Facts.
    API бесплатный, без ключа: world.openfoodfacts.org
    Скан — через встроенный BarcodeDetector (Chrome/Android/Telegram),

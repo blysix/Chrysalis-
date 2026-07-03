@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════
-   KcalBot — ai.js
+   Chrysalis — ai.js
    Реальное AI-распознавание еды через OpenRouter (Gemma 4 — мультимодальная).
    Фото / голос / текст → список блюд с оценкой порции, ккал и БЖУ.
 
@@ -98,7 +98,7 @@ async function aiCallOnce(body, key) {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + key,
       // Необязательная атрибуция приложения в статистике OpenRouter
-      'X-Title': 'KcalBot',
+      'X-Title': 'Chrysalis',
     },
     body: JSON.stringify(body),
   });

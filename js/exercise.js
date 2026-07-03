@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════
-   KcalBot — exercise.js
+   Chrysalis — exercise.js
    Учёт активности: сожжённые калории возвращаются в бюджет дня.
-   Было в Lose It / MyFitnessPal / Fitia — теперь и в KcalBot.
+   Было в Lose It / MyFitnessPal / Fitia — теперь и в Chrysalis.
    ══════════════════════════════════════════════════════ */
 
 let exType = 0;
@@ -56,6 +56,8 @@ function logExercise() {
   const kcal = exKcal();
   STATE.exerciseLog.unshift({ n: a.n, ic: a.ic, min: exMin, kcal: kcal });
   STATE.burned += kcal;
+  // Накопительный счётчик для бейджа «Спортсмен» (переживает смену дня)
+  STATE.workoutsTotal = (STATE.workoutsTotal || 0) + 1;
   toast(a.n + ' · ' + exMin + ' мин → +' + kcal + ' ккал к бюджету');
   renderExLog();
   go('dash');

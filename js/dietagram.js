@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   KcalBot — dietagram.js
+   Chrysalis — dietagram.js
    Поиск продуктов через DietaGram API (rapidapi.com/bulat.yauheni/api/dietagram).
    Русскоязычная база с СНГ-продуктами и 150k+ штрихкодов.
    Ключ берётся бесплатно на rapidapi.com (тариф FREE) и хранится локально,

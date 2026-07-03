@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════
-   KcalBot — history.js
+   Chrysalis — history.js
    История питания по дням: список прошедших дней и подробности дня.
    Использует HISTORY (data.js), skPlural (diary.js), fmt/setText/clamp (core.js).
    ══════════════════════════════════════════════════════ */
@@ -32,6 +32,11 @@ function dayTotals(day) {
 function renderHistory() {
   const wrap = document.getElementById('historyList');
   if (!wrap) return;
+  if (!HISTORY.length) {
+    wrap.innerHTML = '<div class="empty-state"><svg class="icon"><use href="#i-clock"/></svg>' +
+      '<p>Пока пусто.<br>Прошлые дни будут появляться здесь по мере ведения дневника.</p></div>';
+    return;
+  }
   wrap.innerHTML = HISTORY.map((day, i) => {
     const t = dayTotals(day);
     const lbl = historyDateLabel(day.offset);

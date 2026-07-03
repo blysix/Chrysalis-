@@ -1,0 +1,428 @@
+/* ──────────────────────────────────────────────────────────────
+   KcalBot — base.css
+   Дизайн-токены, сброс, корпус «телефона», сплеш, онбординг, типографика.
+   Палитра и токены сохранены 1:1 из исходного концепта v7.
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  --bg: #F0EEE6;
+  --card: #FAF9F5;
+  --card-deep: #FFFFFF;
+  --ink: #1F1E1D;
+  --ink-soft: #54524C;
+  --muted: #8A887F;
+  --border: #E2DED2;
+  --clay: #D97757;
+  --clay-deep: #C4623F;
+  --clay-soft: #F3DCD2;
+  --sage: #629A90;
+  --sage-soft: #DCE8E4;
+  --ochre: #D9A05B;
+  --ochre-soft: #F2E4CE;
+  --water: #5E8FA8;
+  --water-soft: #DFE9EF;
+  --water-fill: rgba(94, 143, 168, .16);
+  --water-fill-deep: rgba(94, 143, 168, .30);
+  --ochre-ink: #9A6B2B;
+  --sage-ink: #3F7268;
+  --lav-soft: #E4E2EE;
+  --lav-ink: #5A5680;
+  --hairline: #E8E4D8;
+  --page: #E7E4D9;
+  --page-dot: #DBD7C8;
+  --phone-edge: #D6D2C4;
+  --serif: 'Source Serif 4', 'PT Serif', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Inter', -apple-system, system-ui, sans-serif;
+  --r: 18px;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --spring: cubic-bezier(.34, 1.4, .5, 1);
+}
+html[data-theme="dark"] {
+  --bg: #1B1917;
+  --card: #252320;
+  --card-deep: #2D2A27;
+  --ink: #EDEAE1;
+  --ink-soft: #BDB8AC;
+  --muted: #847F73;
+  --border: #38342E;
+  --clay: #D97757;
+  --clay-deep: #E08A6A;
+  --clay-soft: #3E2B23;
+  --sage: #74ABA0;
+  --sage-soft: #263733;
+  --ochre: #D9A05B;
+  --ochre-soft: #3B3122;
+  --water: #7FA6BC;
+  --water-soft: #25323A;
+  --water-fill: rgba(127, 166, 188, .13);
+  --water-fill-deep: rgba(127, 166, 188, .24);
+  --ochre-ink: #D9A05B;
+  --sage-ink: #8FC2B7;
+  --lav-soft: #2E2C3A;
+  --lav-ink: #A5A0CC;
+  --hairline: #3A362F;
+  --page: #141312;
+  --page-dot: #201E1B;
+  --phone-edge: #36322C;
+}
+html[data-theme="dark"] .hero { background: #2B2825; border-color: #36322C; box-shadow: 0 10px 28px rgba(0,0,0,.4); }
+html[data-theme="dark"] .water-card, html[data-theme="dark"] .meal, html[data-theme="dark"] .portion-food,
+html[data-theme="dark"] .chart-card, html[data-theme="dark"] .profile-hero,
+html[data-theme="dark"] .qchip, html[data-theme="dark"] .stat-card { box-shadow: 0 1px 2px rgba(0,0,0,.2), inset 0 1.5px 0 rgba(255,255,255,.045); }
+html[data-theme="dark"] .nav { background: rgba(27,25,23,.92); }
+html[data-theme="dark"] .seg { background: #2D2A26; }
+html[data-theme="dark"] .glass { color: #4A463F; }
+html[data-theme="dark"] .meal:hover { border-color: #4A453D; }
+html[data-theme="dark"] .phone { box-shadow: 0 24px 64px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.3); }
+html[data-theme="dark"] .wf { background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0) 24px), linear-gradient(180deg, var(--water-fill), var(--water-fill-deep)); }
+.theme-quick { border: 1px solid var(--border); background: var(--card); color: var(--ink-soft); border-radius: 99px; padding: 6px 14px; font-size: 12px; cursor: pointer; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+button { font-family: var(--sans); }
+body {
+  font-family: var(--sans); background: var(--page); color: var(--ink);
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  padding: 32px 16px 64px;
+  font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  background-image: radial-gradient(var(--page-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.concept-note { text-align: center; margin-bottom: 24px; max-width: 430px; }
+.concept-note h1 { font-family: var(--serif); font-weight: 600; font-size: 26px; letter-spacing: -0.01em; }
+.concept-note p { color: var(--ink-soft); font-size: 13px; margin-top: 6px; line-height: 1.55; }
+.concept-note .tag { display: inline-block; margin-top: 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--clay-deep); border: 1px solid var(--clay); border-radius: 99px; padding: 4px 12px; background: var(--clay-soft); font-weight: 600; }
+
+.icon { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.icon.sm { width: 16px; height: 16px; }
+.icon.xs { width: 14px; height: 14px; }
+
+/* ─── Телефон ─── */
+.phone {
+  width: 390px; max-width: 100%; height: 820px; background: var(--bg);
+  border-radius: 42px; border: 1px solid var(--phone-edge);
+  box-shadow: 0 24px 64px rgba(31,30,29,.18), 0 2px 8px rgba(31,30,29,.08);
+  overflow: hidden; position: relative; display: flex; flex-direction: column;
+}
+.phone::after {
+  content: ""; position: absolute; inset: 0; z-index: 90; pointer-events: none; border-radius: inherit;
+  opacity: .035; background-size: 320px 320px; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.42' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] .phone::after { opacity: .014; mix-blend-mode: soft-light; }
+.phone::before {
+  content: ""; position: absolute; inset: 0; z-index: 89; pointer-events: none; border-radius: inherit;
+  opacity: .6; mix-blend-mode: multiply;
+  background:
+    radial-gradient(130% 92% at 15% 5%, transparent 58%, rgba(120,98,64,.06) 100%),
+    radial-gradient(120% 80% at 87% 97%, transparent 60%, rgba(120,98,64,.07) 100%),
+    radial-gradient(70% 55% at 50% 45%, rgba(255,250,238,.05), transparent 72%);
+}
+html[data-theme="dark"] .phone::before {
+  opacity: .32; mix-blend-mode: screen;
+  background:
+    radial-gradient(130% 92% at 15% 5%, transparent 62%, rgba(255,250,238,.03) 100%),
+    radial-gradient(120% 80% at 87% 97%, transparent 64%, rgba(255,250,238,.035) 100%);
+}
+.screen { display: none; flex: 1; overflow-y: auto; padding: 22px 20px 100px; scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
+.screen.active { display: block; animation: screenIn .38s var(--ease) both; }
+@keyframes screenIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ─── Сплеш ─── */
+.splash {
+  position: absolute; inset: 0; z-index: 50; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.splash.bye { animation: splashOut .55s var(--ease) forwards; }
+@keyframes splashOut { to { opacity: 0; transform: scale(1.04); visibility: hidden; } }
+.splash .logo-ring { width: 96px; height: 96px; position: relative; }
+.splash .logo-ring > svg { transform: rotate(-90deg); }
+.splash .logo-ring .arc {
+  stroke: var(--clay); stroke-linecap: round; fill: none;
+  stroke-dasharray: 264; stroke-dashoffset: 264;
+  animation: drawArc 1.3s var(--ease) .25s forwards;
+}
+@keyframes drawArc { to { stroke-dashoffset: 0; } }
+.splash .logo-ring .leaf {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  opacity: 0; animation: rise .7s var(--ease) .85s forwards;
+}
+.splash .logo-ring .leaf .bfly-logo { color: var(--clay-deep); transform: rotate(-7deg); animation: hoverBob 3.2s ease-in-out infinite; }
+@keyframes hoverBob { 0%, 100% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(-7deg) translateY(-2px); } }
+.bfly-logo .wing { transform-box: fill-box; }
+.bfly-logo .wing-l { transform-origin: 100% 50%; animation: flapL 1.15s ease-in-out 4 forwards; }
+.bfly-logo .wing-r { transform-origin: 0% 50%; animation: flapR 1.15s ease-in-out 4 forwards; }
+@keyframes flapL {
+  0%, 100% { transform: perspective(160px) rotateY(14deg); }
+  48% { transform: perspective(160px) rotateY(-62deg); }
+}
+@keyframes flapR {
+  0%, 100% { transform: perspective(160px) rotateY(-14deg); }
+  48% { transform: perspective(160px) rotateY(62deg); }
+}
+.splash .wordmark {
+  font-family: var(--serif); font-size: 34px; font-weight: 600; letter-spacing: -0.02em;
+  margin-top: 22px; opacity: 0; animation: rise .7s var(--ease) 1.05s forwards;
+}
+.splash .tagline {
+  font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--ink-soft);
+  margin-top: 8px; opacity: 0; animation: rise .7s var(--ease) 1.3s forwards;
+}
+.splash .skip {
+  position: absolute; bottom: 36px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); opacity: 0; animation: rise .7s var(--ease) 1.7s forwards;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ─── Онбординг (новый) ─── */
+.onb { position: absolute; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column; padding: 40px 24px 28px; overflow-y: auto; scrollbar-width: none; }
+.onb::-webkit-scrollbar { display: none; }
+.onb.hidden { display: none; }
+.onb-brand { display: flex; align-items: center; gap: 9px; color: var(--ink-soft); margin-bottom: 14px; }
+.onb-brand .bfly-logo { color: var(--clay-deep); }
+.onb-brand span { font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.onb-prog { display: flex; gap: 6px; margin: 2px 0 24px; }
+.onb-prog i { flex: 1; height: 4px; border-radius: 99px; background: var(--border); transition: background .3s var(--ease); }
+.onb-prog i.on { background: var(--clay); }
+.onb-step { display: none; flex-direction: column; }
+.onb-step.active { display: flex; flex: 1 1 auto; animation: screenIn .4s var(--ease) both; }
+.onb h2 { font-family: var(--serif); font-size: 25px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+.onb .sub { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 13px; margin-bottom: 22px; line-height: 1.5; }
+.choice { display: flex; flex-direction: column; gap: 10px; }
+.choice button { display: flex; align-items: center; gap: 14px; text-align: left; border: 1px solid var(--border); background: var(--card); border-radius: 16px; padding: 15px 17px; cursor: pointer; transition: all .18s var(--ease); color: var(--ink); }
+.choice button:hover { border-color: var(--clay); }
+.choice button:active { transform: scale(.98); }
+.choice button.on { border-color: var(--clay); background: var(--clay-soft); }
+.choice .c-ic { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: var(--sage-soft); color: var(--sage-ink); flex-shrink: 0; }
+.choice button.on .c-ic { background: var(--clay); color: #FAF9F5; }
+.choice .c-t { font-weight: 600; font-size: 14px; }
+.choice .c-d { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.seg-row { display: flex; gap: 8px; }
+.onb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.onb-field { border: 1px solid var(--border); background: var(--card); border-radius: 14px; padding: 11px 15px; transition: border-color .18s; }
+.onb-field:focus-within { border-color: var(--clay); }
+.onb-field label { display: block; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.onb-field input { border: none; background: none; outline: none; width: 100%; font-family: var(--sans); font-weight: 600; font-size: 17px; color: var(--ink); }
+.onb-result { background: var(--ink); color: var(--bg); border-radius: 18px; padding: 26px 20px; text-align: center; margin-bottom: 14px; }
+.onb-result .big { font-family: var(--serif); font-size: 48px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.onb-result .big small { font-family: var(--sans); font-size: 15px; color: #A8A599; font-weight: 400; }
+.onb-result .cap { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #A8A599; margin-top: 8px; }
+.onb-macros { display: flex; gap: 9px; margin-bottom: 14px; }
+.onb-macros .om { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 12px 6px; text-align: center; }
+.onb-macros .om b { font-family: var(--serif); font-size: 19px; font-weight: 600; display: block; }
+.onb-macros .om span { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.onb-spacer { flex: 1; min-height: 16px; }
+.onb-actions { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.onb-skip { background: none; border: none; color: var(--muted); font-size: 12.5px; cursor: pointer; font-family: var(--sans); padding: 8px 4px; }
+
+/* ─── Сплеш v2 — Anthropic / пастель / бумага (переопределяет блок выше) ─── */
+.splash { justify-content: space-between; padding: 0; overflow: hidden; }
+.splash::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 62%, rgba(217,160,91,.05) 100%);
+}
+.splash-botanical {
+  position: absolute; left: 50%; bottom: -2%; transform: translateX(-50%);
+  width: 76%; max-width: 318px; opacity: .13; z-index: 1; pointer-events: none;
+  filter: grayscale(1) contrast(1.04);
+  -webkit-user-select: none; user-select: none;
+  animation: botanicalRise 1.1s var(--ease) both;
+}
+@keyframes botanicalRise { from { opacity: 0; transform: translateX(-50%) translateY(14px); } to { opacity: .13; transform: translateX(-50%) translateY(0); } }
+html[data-theme="dark"] .splash-botanical { filter: invert(1) grayscale(1); opacity: .1; }
+.splash-inner { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 28px; }
+.splash-badge {
+  font-family: var(--sans); font-size: 14px; letter-spacing: .01em; font-weight: 500;
+  color: var(--clay-deep); margin-bottom: 30px;
+  opacity: 0; animation: rise .7s var(--ease) .55s forwards;
+}
+.splash .logo-ring { width: 112px; height: 112px; }
+.splash .logo-ring > svg { width: 112px; height: 112px; }
+.splash .logo-ring .arc { stroke-dasharray: 264; }
+.splash .logo-ring .leaf .bfly-logo { color: var(--clay-deep); transform: rotate(-7deg); filter: drop-shadow(0 6px 14px rgba(196,98,63,.18)); }
+.splash .wordmark { margin-top: 28px; font-size: 38px; }
+.splash .tagline { margin-top: 8px; }
+.splash-rule { display: flex; align-items: center; gap: 13px; width: 168px; margin-top: 22px; opacity: 0; animation: rise .7s var(--ease) 1.45s forwards; }
+.splash-rule i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border)); }
+.splash-rule i:last-child { background: linear-gradient(90deg, var(--border), transparent); }
+.splash-rule .icon { width: 16px; height: 16px; color: var(--clay); flex: none; }
+.splash-feats { display: flex; align-items: center; gap: 16px; margin-top: 18px; opacity: 0; animation: rise .7s var(--ease) 1.6s forwards; }
+.splash-feats span { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-soft); font-weight: 500; }
+.splash-feats .icon { width: 14px; height: 14px; color: var(--clay); }
+.splash-foot { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 13px; padding: 0 28px 42px; }
+.splash-cta {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--clay); color: #fff; border: none; cursor: pointer;
+  font-family: var(--sans); font-weight: 600; font-size: 15px; padding: 13px 32px; border-radius: 99px;
+  box-shadow: 0 8px 22px rgba(217,119,87,.34); transition: transform .18s var(--spring), box-shadow .18s var(--ease);
+  opacity: 0; animation: rise .7s var(--ease) 1.75s forwards;
+}
+.splash-cta:hover { transform: translateY(-1px); box-shadow: 0 11px 28px rgba(217,119,87,.42); }
+.splash-cta:active { transform: scale(.96); }
+.splash-cta .icon { width: 18px; height: 18px; }
+.splash .skip { position: static; bottom: auto; opacity: 0; animation: rise .7s var(--ease) 1.95s forwards; }
+
+/* ═══════════════════════════════════════════════════════════
+   Онбординг v2 — Anthropic / Claude
+   Редакторский почерк: воздух, тёплая бумага, сериф-заголовки.
+   Всё scoped под .onb, чтобы не задеть переиспользуемые компоненты.
+   ═══════════════════════════════════════════════════════════ */
+.onb {
+  --onb-accent: #CC785C;
+  --onb-accent-deep: #B5654A;
+  --onb-tint: #F7ECE4;
+  --onb-surface: #FBFAF6;
+  --onb-line: #E6E2D6;
+  --onb-ink: #1F1E1B;
+  --onb-muted: #6B675E;
+  --onb-iconbg: #EFEAE0;
+  --onb-iconink: #8A7C63;
+  --onb-segbg: #EAE6DB;
+  --onb-segon: #FBFAF6;
+  background: var(--bg);
+  padding: 42px 24px 30px;
+}
+html[data-theme="dark"] .onb {
+  --onb-accent: #D97757;
+  --onb-accent-deep: #E08A6A;
+  --onb-tint: #3E2B23;
+  --onb-surface: var(--card);
+  --onb-line: var(--border);
+  --onb-ink: var(--ink);
+  --onb-muted: var(--muted);
+  --onb-iconbg: var(--card-deep);
+  --onb-iconink: var(--ink-soft);
+  --onb-segbg: #1F1D1B;
+  --onb-segon: var(--card-deep);
+}
+
+/* Бренд-строка */
+.onb .onb-brand { gap: 11px; margin-bottom: 32px; color: var(--onb-muted); }
+.onb .onb-brand .bfly-logo { color: var(--onb-accent); width: 26px; height: 26px; }
+.onb .onb-brand span { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--onb-ink); }
+
+/* Прогресс-бар: 4 тонких скруглённых сегмента */
+.onb .onb-prog { gap: 8px; margin: 0 0 48px; }
+.onb .onb-prog i { height: 3px; border-radius: 99px; background: var(--onb-line); }
+.onb .onb-prog i.on { background: var(--onb-accent); }
+
+/* Заголовки — крупный редакторский сериф + спокойный гротеск-подзаголовок */
+.onb h2 { font-family: var(--serif); font-size: 34px; font-weight: 600; line-height: 1.22; letter-spacing: -0.018em; color: var(--onb-ink); margin-bottom: 14px; }
+.onb .sub { font-family: var(--sans); font-style: normal; font-size: 14.5px; line-height: 1.6; color: var(--onb-muted); margin-bottom: 42px; max-width: 30ch; }
+
+/* Карточки выбора (цель / активность) */
+.onb .choice { gap: 14px; }
+.onb .choice button { gap: 16px; border: 1px solid var(--onb-line); background: var(--onb-surface); border-radius: 16px; padding: 19px 20px; box-shadow: none; transition: border-color .18s var(--ease), background .18s var(--ease); }
+.onb .choice button:hover { border-color: #D8D2C4; background: var(--onb-surface); }
+.onb .choice button:active { transform: scale(.99); }
+.onb .choice button.on { border: 1.5px solid var(--onb-accent); background: var(--onb-tint); padding: 18.5px 19.5px; }
+.onb .choice .c-ic { width: 46px; height: 46px; border-radius: 12px; background: var(--onb-iconbg); color: var(--onb-iconink); }
+.onb .choice button.on .c-ic { background: var(--onb-accent); color: #FBFAF6; }
+.onb .choice .c-t { font-size: 15px; font-weight: 600; color: var(--onb-ink); }
+.onb .choice .c-d { font-size: 12.5px; color: var(--onb-muted); margin-top: 3px; }
+
+/* Сегмент-контрол: Мужчина / Женщина */
+.onb .seg-row { gap: 0; background: var(--onb-segbg); border: 1px solid var(--onb-line); border-radius: 12px; padding: 5px; margin-bottom: 30px; }
+.onb .seg-row .preset { flex: 1; border: none; background: transparent; color: var(--onb-muted); font-family: var(--sans); font-weight: 600; font-size: 13.5px; padding: 11px 0; border-radius: 8px; cursor: pointer; transition: color .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease); }
+.onb .seg-row .preset.on { background: var(--onb-segon); color: var(--onb-ink); box-shadow: 0 1px 3px rgba(31,30,27,.09); }
+
+/* Поля ввода + деликатные степперы */
+.onb .onb-grid { gap: 16px; margin-top: 0; }
+.onb .onb-field { border: 1px solid var(--onb-line); background: var(--onb-surface); border-radius: 16px; padding: 15px 18px; transition: border-color .18s var(--ease); }
+.onb .onb-field:focus-within { border-color: var(--onb-accent); }
+.onb .onb-field label { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--onb-muted); font-weight: 600; margin-bottom: 8px; }
+.onb .field-row { display: flex; align-items: center; gap: 8px; }
+.onb .onb-field input { font-family: var(--sans); font-weight: 600; font-size: 20px; color: var(--onb-ink); }
+.onb .onb-field input::-webkit-outer-spin-button,
+.onb .onb-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.onb .onb-field input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.onb .stepper { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+.onb .stepper button { width: 24px; height: 16px; display: flex; align-items: center; justify-content: center; padding: 0; border: none; background: transparent; color: #B5AE9E; cursor: pointer; border-radius: 6px; transition: color .15s var(--ease), background .15s var(--ease); }
+.onb .stepper button:hover { color: var(--onb-accent); background: var(--onb-tint); }
+.onb .stepper button:active { transform: scale(.9); }
+.onb .stepper svg { width: 12px; height: 12px; }
+html[data-theme="dark"] .onb .stepper button { color: var(--muted); }
+
+/* Экран результата — светлая «бумажная» карточка */
+.onb .onb-result { background: var(--onb-surface); color: var(--onb-ink); border: 1px solid var(--onb-line); border-radius: 16px; padding: 48px 24px; box-shadow: none; margin-bottom: 16px; }
+.onb .onb-result .big { font-family: var(--serif); font-size: 68px; font-weight: 600; line-height: 1; letter-spacing: -.03em; color: var(--onb-ink); }
+.onb .onb-result .big small { font-family: var(--sans); font-size: 15px; font-weight: 500; color: var(--onb-muted); letter-spacing: 0; }
+.onb .onb-result .cap { font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--onb-muted); margin-top: 16px; }
+
+/* Плашки БЖУ */
+.onb .onb-macros { gap: 12px; margin-bottom: 10px; }
+.onb .onb-macros .om { background: var(--onb-surface); border: 1px solid var(--onb-line); border-radius: 16px; padding: 22px 8px; }
+.onb .onb-macros .om b { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--onb-ink); }
+.onb .onb-macros .om span { font-size: 10px; letter-spacing: .09em; color: var(--onb-muted); margin-top: 5px; display: block; }
+
+/* Кнопки: основная — плоская clay 12px, вторичная — только текст */
+.onb .onb-actions { flex-direction: column; align-items: stretch; gap: 8px; margin-top: auto; padding-top: 40px; }
+.onb .onb-actions .cta { width: 100%; background: var(--onb-accent); color: #FBFAF6; border: none; border-radius: 12px; font-family: var(--sans); font-weight: 600; font-size: 15.5px; padding: 16px; cursor: pointer; box-shadow: 0 1px 2px rgba(176,101,74,.10); transition: background .16s var(--ease), transform .12s var(--ease); }
+.onb .onb-actions .cta:hover { background: var(--onb-accent-deep); box-shadow: 0 1px 2px rgba(176,101,74,.14); transform: none; }
+.onb .onb-actions .cta:active { background: var(--onb-accent-deep); transform: scale(.99); }
+.onb .onb-actions .onb-skip { color: var(--onb-muted); font-size: 13px; font-weight: 500; padding: 8px; transition: color .15s var(--ease); }
+.onb .onb-actions .onb-skip:hover { color: var(--onb-ink); }
+
+/* ═══════════════════════════════════════════════════════════
+   Стартовые экраны v3 — усиление акцентов (Anthropic / Claude)
+   Доработка только сплеша и онбординга. Остальное не затрагивается.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Сплеш: единый терракотовый акцент (#CC785C) ─── */
+.splash { --spl-accent: #CC785C; --spl-accent-deep: #B5654A; }
+.splash .logo-ring .leaf .bfly-logo { color: var(--spl-accent); }
+.splash-badge { color: var(--spl-accent-deep); }
+.splash-rule .icon,
+.splash-feats .icon { color: var(--spl-accent); }
+.splash .wordmark { letter-spacing: -0.025em; }
+.splash-cta { background: var(--spl-accent); box-shadow: 0 8px 22px rgba(204,120,92,.30); }
+.splash-cta:hover { background: var(--spl-accent-deep); box-shadow: 0 11px 28px rgba(204,120,92,.40); }
+
+/* ─── Онбординг: бренд + прогресс ─── */
+.onb .onb-brand span { color: var(--onb-accent-deep); }
+.onb .onb-prog i { height: 4px; transition: background .35s var(--ease), box-shadow .35s var(--ease); }
+.onb .onb-prog i.on { background: var(--onb-accent); box-shadow: 0 0 0 3px rgba(204,120,92,.12); }
+
+/* ─── Заголовки чуть плотнее ─── */
+.onb h2 { letter-spacing: -0.02em; }
+
+/* ─── Карточки выбора: ясный, но спокойный активный статус + галочка ─── */
+.onb .choice button { position: relative; }
+.onb .choice button.on {
+  border-color: var(--onb-accent);
+  box-shadow: 0 6px 18px rgba(204,120,92,.10), inset 0 0 0 1px var(--onb-accent);
+}
+.onb .choice button.on::after {
+  content: ""; position: absolute; top: 16px; right: 18px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--onb-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 12 10 18 20 6'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* ─── Сегмент «Пол»: оставлен сегмент, добавлены иконки и акцент ─── */
+.onb .onb-seg-label {
+  display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--onb-muted); font-weight: 600; margin-bottom: 8px;
+}
+.onb .seg-row { margin-bottom: 24px; }
+.onb .seg-row .preset { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.onb .seg-row .preset .icon { width: 16px; height: 16px; color: var(--onb-muted); transition: color .18s var(--ease); }
+.onb .seg-row .preset.on { box-shadow: 0 1px 3px rgba(31,30,27,.10); }
+.onb .seg-row .preset.on .icon { color: var(--onb-accent); }
+
+/* ─── Экран результата: тонкая акцент-полоса + акцентная цифра ─── */
+.onb .onb-result { position: relative; overflow: hidden; }
+.onb .onb-result::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--onb-accent);
+}
+.onb .onb-result .big #onbKcal { color: var(--onb-accent-deep); }
+
+/* ─── Режим мини-аппы: внутри Telegram телефон = весь экран ─── */
+body.tg-app { padding: 0; background-image: none; min-height: 100dvh; }
+body.tg-app .concept-note { display: none; }
+body.tg-app .phone {
+  width: 100%; max-width: none; height: 100dvh;
+  border-radius: 0; border: none; box-shadow: none;
+}
+body.tg-app .nav { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }

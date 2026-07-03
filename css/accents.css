@@ -1,0 +1,837 @@
+/* ═══════════════════════════════════════════════════════════
+   KcalBot — accents.css
+   Усиление глубины, теплоты и микровзаимодействий.
+   Anthropic / Claude aesthetic: тонкие, ненавязчивые акценты.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Карты: тёплая бумага с мягким светом по верхнему краю ─── */
+.water-card,
+.meal,
+.portion-food,
+.chart-card,
+.profile-hero,
+.qchip,
+.stat-card,
+.score-card,
+.recipe-card,
+.nutri,
+.badge {
+  box-shadow:
+    0 1px 2px rgba(31,30,29,.05),
+    0 4px 14px rgba(120,98,64,.04),
+    inset 0 1px 0 rgba(255,255,255,.6) !important;
+}
+
+/* ─── Герой: тёплый внутренний свет + глубже тень ─── */
+.hero {
+  background: linear-gradient(145deg, #2A2724 0%, #262422 50%, #232120 100%) !important;
+  box-shadow:
+    0 12px 36px rgba(31,30,29,.28),
+    0 2px 6px rgba(31,30,29,.12),
+    inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(80% 50% at 30% 0%, rgba(217,119,87,.10), transparent 60%);
+  border-radius: inherit;
+  transition: background .6s var(--ease);
+}
+.hero > * { position: relative; z-index: 1; }
+
+/* ─── Режим голодания на дашборде: то же кольцо превращается в таймер,
+   акцент плавно перетекает с оранжевого на фиолетовый и обратно ─── */
+.hero.fasting::before {
+  background: radial-gradient(80% 50% at 30% 0%, rgba(167,139,250,.18), transparent 60%);
+}
+html[data-theme="dark"] .hero.fasting::before {
+  background: radial-gradient(80% 50% at 30% 0%, rgba(167,139,250,.16), transparent 60%);
+}
+/* Таймер ЧЧ:ММ:СС длиннее числа калорий — уменьшаем кегль, чтобы вписать в кольцо */
+.ring.fasting .num { font-size: 16px; letter-spacing: 0; }
+
+/* ─── Кольцо калорий: лёгкое свечение ─── */
+.ring .fill {}
+
+/* ─── Бабочка в герое ───
+   ВНИМАНИЕ: анимация НЕ задаётся через CSS. Она запускается и
+   контролируется из JS через Web Animations API (см. core.js →
+   startButterflyAnimation). Причина: при переключении data-theme
+   некоторые браузеры (Chrome, Safari, Telegram WebView) «паузят»
+   CSS-анимацию, если селектор, определяющий animation, меняется
+   между темами — даже если значения свойств идентичны. WAAPI
+   полностью иммунитетен к этому, потому что анимация живёт в
+   JS-объекте, а не в CSS-правиле, и мы явно перезапускаем её
+   при каждом applyTheme().
+   Здесь оставлены только визуальные свойства — без `animation`. */
+/* Контейнер только позиционирует и даёт «дрейф» (JS/WAAPI). */
+.hero .hero-bfly {
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+/* Два слоя-крыла: один и тот же PNG, обрезанный по оси тела (~47%).
+   Каждое крыло вращается в 3D вокруг тела — настоящий взмах. */
+.hero .hero-bfly .bw {
+  position: absolute;
+  inset: 0;
+  background: var(--bfly) center / contain no-repeat;
+  opacity: .55;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.hero .hero-bfly .bw-l {
+  clip-path: polygon(0 0, 47% 0, 47% 100%, 0 100%);
+  transform-origin: 47% 42%;
+}
+.hero .hero-bfly .bw-r {
+  clip-path: polygon(47% 0, 100% 0, 100% 100%, 47% 100%);
+  transform-origin: 47% 42%;
+}
+
+/* ─── Section headers: тонкий вертикальный акцент (reworked) ─── */
+h2.section::before {
+  content: "";
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--clay), var(--clay-deep));
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* ─── Профиль: тема через сегмент-кнопки ─── */
+.theme-switch { display: flex; gap: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 5px; margin-bottom: 8px; }
+.theme-switch .theme-opt { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; background: transparent; color: var(--ink-soft); font-family: var(--sans); font-weight: 600; font-size: 13px; padding: 11px 0; border-radius: 10px; cursor: pointer; transition: background .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease); }
+.theme-switch .theme-opt .icon { width: 16px; height: 16px; color: var(--muted); transition: color .18s var(--ease); }
+.theme-switch .theme-opt:active { transform: scale(.97); }
+.theme-switch .theme-opt.on { background: var(--card-deep); color: var(--ink); box-shadow: 0 1px 3px rgba(31,30,29,.10); }
+.theme-switch .theme-opt.on .icon { color: var(--clay); }
+
+/* ─── Профиль: цели — подчёркнутые цифры, без стрелок ─── */
+#s-profile .field input[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 3px;
+  cursor: pointer;
+  transition: border-color .18s var(--ease);
+}
+#s-profile .field input[type=number]::-webkit-outer-spin-button,
+#s-profile .field input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#s-profile .field:focus-within input[type=number] { border-bottom-color: var(--clay); cursor: text; }
+
+/* ─── Навигация: тонкая акцентная линия сверху ─── */
+.nav {
+  box-shadow: 0 -1px 10px rgba(31,30,29,.04);
+}
+.nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clay), transparent);
+  opacity: .25;
+}
+
+/* ─── CTA-кнопка: плоский тёплый clay, без свечения ─── */
+.cta {
+  background: linear-gradient(180deg, #E08361, var(--clay)) !important;
+  box-shadow: none !important;
+}
+.cta:hover {
+  background: linear-gradient(180deg, #E8906E, var(--clay-deep)) !important;
+  box-shadow: none !important;
+}
+
+/* ─── Water card: при полном заполнении — мягкий sage-акцент по границе ─── */
+.water-card:has(.w-val.done) {
+  border-color: color-mix(in srgb, var(--sage) 30%, var(--border));
+  box-shadow:
+    0 1px 2px rgba(31,30,29,.05),
+    0 4px 14px rgba(98,154,144,.08),
+    inset 0 1px 0 rgba(255,255,255,.6) !important;
+}
+
+/* ─── Стрелки-шевроны: hover с лёгким акцентным фоном ─── */
+.chev:hover, .back:hover {
+  background: var(--clay-soft);
+  border-color: var(--clay);
+  color: var(--clay-deep);
+}
+
+/* ─── Стрик-бейдж: лёгкий блеск ─── */
+.streak {
+  box-shadow: 0 1px 3px rgba(217,119,87,.15), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+/* ─── Айтемы списка еды: при hover — мягкий clay-ореол ─── */
+.food-row:hover {
+  border-color: var(--clay);
+  box-shadow: 0 4px 16px rgba(217,119,87,.08), inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+/* ─── Орнамент-разделитель: тон ─── */
+.ornament svg {
+  opacity: .55;
+  color: var(--clay);
+}
+
+/* ─── Бейджи: лёгкое свечение для заработанных ─── */
+.badge.earned {
+  box-shadow: 0 2px 8px rgba(217,119,87,.06), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.badge.earned .b-ic {
+  box-shadow: 0 2px 8px rgba(217,119,87,.15);
+}
+
+/* ─── Поле поиска: фокус с мягким свечением ─── */
+.search-input:focus-within {
+  border-color: var(--clay);
+  box-shadow: 0 0 0 3px var(--clay-soft), 0 2px 8px rgba(217,119,87,.08);
+}
+
+/* ─── Тёмная тема: адаптация ─── */
+html[data-theme="dark"] .hero {
+  background: linear-gradient(145deg, #2D2A27 0%, #2B2825 50%, #282522 100%) !important;
+}
+html[data-theme="dark"] .hero::before {
+  background: radial-gradient(80% 50% at 30% 0%, rgba(217,119,87,.07), transparent 60%);
+}
+html[data-theme="dark"] .nav::before {
+  opacity: .15;
+}
+html[data-theme="dark"] .water-card,
+html[data-theme="dark"] .meal,
+html[data-theme="dark"] .portion-food,
+html[data-theme="dark"] .chart-card,
+html[data-theme="dark"] .profile-hero,
+html[data-theme="dark"] .qchip,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .score-card,
+html[data-theme="dark"] .recipe-card,
+html[data-theme="dark"] .nutri,
+html[data-theme="dark"] .badge {
+  box-shadow:
+    0 1px 2px rgba(0,0,0,.25),
+    0 4px 14px rgba(0,0,0,.12),
+    inset 0 1.5px 0 rgba(255,255,255,.045) !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   Онбординг — «эскизный» выбор (hand-drawn / ink doodle)
+   Попытка №1: оставляем идею карточек, но рисуем их от руки —
+   чернильная обводка-кружок выбранного, нарисованный медальон
+   иконки, галочка-набросок и волнистое подчёркивание заголовка.
+   Scoped под .onb .choice — остальное приложение не затрагивается.
+   ═══════════════════════════════════════════════════════════ */
+
+.onb .choice { gap: 16px; }
+
+/* Карточка: тёплая бумага + чуть асимметричные «нарисованные» углы */
+.onb .choice button {
+  position: relative;
+  border: 1.6px solid var(--onb-line);
+  border-radius: 21px 17px 22px 18px;
+  background: var(--onb-surface);
+  box-shadow: none;
+  overflow: visible;
+  transition: transform .18s var(--spring), border-color .18s var(--ease), background .18s var(--ease);
+}
+.onb .choice button:hover { border-color: #CDB89E; background: var(--onb-surface); transform: translateY(-1px) rotate(-.35deg); }
+.onb .choice button:active { transform: scale(.99); }
+
+/* Медальон иконки — нарисованный от руки кружок вместо «квадрата» */
+.onb .choice .c-ic {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: transparent; color: var(--onb-iconink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cdefs%3E%3Cfilter id='inkic'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='2' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.6'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='25' cy='25' r='21' fill='none' stroke='%23B7A589' stroke-width='1.8' filter='url(%23inkic)'/%3E%3C/svg%3E");
+  background-size: 100% 100%; background-repeat: no-repeat;
+  transition: color .18s var(--ease);
+}
+
+/* ─── Выбранная карточка: обведена чернилами, как маркером ─── */
+.onb .choice button.on {
+  border-color: transparent;
+  background: var(--onb-tint);
+  box-shadow: none;
+}
+.onb .choice button.on .c-ic {
+  background-color: transparent;
+  color: var(--onb-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cdefs%3E%3Cfilter id='inkica'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05' numOctaves='2' seed='3' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.8'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23inkica)'%3E%3Ccircle cx='25' cy='25' r='21' fill='none' stroke='%23CC785C' stroke-width='2'/%3E%3Ccircle cx='25' cy='25' r='17' fill='none' stroke='%23CC785C' stroke-width='1' opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* чернильный кружок-обводка вокруг всей карточки */
+.onb .choice button.on::before {
+  content: ""; position: absolute; inset: -8px -6px -8px -16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='inkl'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.022' numOctaves='2' seed='9' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='6'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M52 20 C20 26 12 50 16 66 C22 88 120 92 200 90 C300 88 332 70 326 46 C320 22 210 10 120 12 C92 13 70 15 44 24' fill='none' stroke='%23CC785C' stroke-width='2.4' stroke-linecap='round' filter='url(%23inkl)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+  animation: inkLoop .5s var(--spring) both;
+}
+
+/* галочка-набросок + искорка вместо круглого чек-бейджа */
+.onb .choice button.on::after {
+  content: ""; position: absolute; top: -9px; right: 14px;
+  width: 34px; height: 34px; border-radius: 0; background: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cdefs%3E%3Cfilter id='inkck'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='2' seed='5' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='1.6'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23inkck)' fill='none' stroke='%23CC785C' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 L13 25 L27 8' stroke-width='3'/%3E%3Cpath d='M28 3 L28 11 M24 7 L32 7' stroke-width='1.6' opacity='.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: contain; background-repeat: no-repeat;
+  animation: inkPop .38s var(--spring) .07s both;
+}
+
+@keyframes inkLoop {
+  from { opacity: 0; transform: scale(.9) rotate(-1.8deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes inkPop {
+  from { opacity: 0; transform: scale(.4) rotate(-14deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* ─── Заголовок экрана выбора: волнистое чернильное подчёркивание ─── */
+.onb-step:has(.choice) h2 { display: inline-block; align-self: flex-start; position: relative; }
+.onb-step:has(.choice) h2::after {
+  content: ""; position: absolute; left: -1px; right: -4px; bottom: -11px; height: 13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 13' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='inku'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.04' numOctaves='2' seed='4' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='3'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M4 8 C46 3 78 11 120 6 C158 2 196 11 236 5' fill='none' stroke='%23CC785C' stroke-width='2.6' stroke-linecap='round' filter='url(%23inku)'/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   Онбординг — эскизный стиль на всех 4 экранах
+   Единый почерк: ч��рнильное подчёркивание заголовков,
+   выбор пола в виде нарисованных карточек, «от руки» углы.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Подчёркивание заголовка на каждом из 4 шагов */
+.onb h2 { display: inline-block; align-self: flex-start; position: relative; }
+.onb h2::after {
+  content: ""; position: absolute; left: -1px; right: -4px; bottom: -11px; height: 13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 13' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='inku2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.04' numOctaves='2' seed='4' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='3'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M4 8 C46 3 78 11 120 6 C158 2 196 11 236 5' fill='none' stroke='%23CC785C' stroke-width='2.6' stroke-linecap='round' filter='url(%23inku2)'/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* ─── Экран 2: выбор пола → две нарисованные карточки ─── */
+.onb .seg-row { gap: 12px; background: transparent; border: none; padding: 0; margin-bottom: 26px; }
+.onb .seg-row .preset {
+  position: relative; overflow: visible;
+  border: 1.6px solid var(--onb-line);
+  border-radius: 18px 15px 19px 16px;
+  background: var(--onb-surface);
+  color: var(--onb-ink);
+  font-weight: 600; font-size: 14px;
+  padding: 14px 0;
+  box-shadow: none;
+  transition: transform .18s var(--spring), border-color .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
+}
+.onb .seg-row .preset .icon { width: 18px; height: 18px; color: var(--onb-iconink); }
+.onb .seg-row .preset:hover { border-color: #CDB89E; background: var(--onb-surface); transform: translateY(-1px) rotate(-.4deg); box-shadow: none; }
+.onb .seg-row .preset:active { transform: scale(.99); }
+.onb .seg-row .preset.on { border-color: transparent; background: var(--onb-tint); color: var(--onb-accent-deep); box-shadow: none; }
+.onb .seg-row .preset.on .icon { color: var(--onb-accent); }
+.onb .seg-row .preset.on::before {
+  content: ""; position: absolute; inset: -7px -9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='inkl2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.022' numOctaves='2' seed='6' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='6'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M52 20 C20 26 12 50 16 66 C22 88 120 92 200 90 C300 88 332 70 326 46 C320 22 210 10 120 12 C92 13 70 15 44 24' fill='none' stroke='%23CC785C' stroke-width='2.6' stroke-linecap='round' filter='url(%23inkl2)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+  animation: inkLoop .5s var(--spring) both;
+}
+
+/* ─── Экран 2: поля и степперы — тот же «от руки» характер ─── */
+.onb .onb-field { border-radius: 18px 15px 19px 16px; }
+.onb .onb-field:focus-within { border-color: var(--onb-accent); }
+.onb .stepper button:hover { color: var(--onb-accent); background: var(--onb-tint); }
+
+/* ─── Экран 4: карточка результата и плашки БЖУ — в том же ключе ─── */
+.onb .onb-result { border-radius: 22px 18px 23px 19px; }
+.onb .onb-macros .om { border-radius: 18px 15px 19px 16px; }
+
+
+/* ████████████████████████████████████████████████████████████████
+   ОНБОРДИНГ — редакторская «плитка» (PLANFORM / Triber)
+   Крупные плитки-квадраты 2×2, обводные иконки в круге,
+   монохромная инверсия выбора, вордмарк с ®. Палитра — Anthropic
+   (бумага / крем / терракота), без чёрно-белого «в лоб».
+   Этот слой заменяет предыдущий hand-drawn / ink.
+   ████████████████████████████████████████████████████████████████ */
+
+/* Токены инверсии выбора (корректно для светлой и тёмной тем) */
+.onb {
+  --onb-tilebg: var(--card-deep);
+  --onb-onbg: #1F1E1B;
+  --onb-ontext: #FBFAF6;
+  --onb-onmuted: #C9C4B5;
+  --onb-tileink: #1F1E1B;
+}
+html[data-theme="dark"] .onb {
+  --onb-tilebg: var(--card-deep);
+  --onb-onbg: #EDEAE1;
+  --onb-ontext: #1A1714;
+  --onb-onmuted: #54524C;
+  --onb-tileink: var(--ink);
+}
+
+/* ─── Сброс предыдущих «рисованных» декораций ─── */
+.onb h2::after,
+.onb .choice button.on::before,
+.onb .choice button.on::after,
+.onb .seg-row .preset.on::before { content: none; }
+.onb .choice .c-ic,
+.onb .choice button.on .c-ic { background-image: none; }
+
+/* ─── Бренд-вордмарк: гротеск, верхний регистр, ® ─── */
+.onb .onb-brand { margin-bottom: 30px; }
+.onb .onb-brand span {
+  font-family: var(--sans); font-weight: 700; font-size: 12px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--onb-ink);
+}
+.onb .onb-brand span::after {
+  content: "\00ae"; font-size: .68em; vertical-align: super;
+  margin-left: 1px; color: var(--onb-accent); font-weight: 700;
+}
+
+/* ─── Заголовок: крупный сериф (сохраняем Anthropic), плотнее ─── */
+.onb h2 { font-size: 33px; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 12px; }
+.onb .sub { margin-bottom: 28px; }
+
+/* ═══ ПЛИТКИ ВЫБОРА (цель / активность) ═══ */
+.onb .choice {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.onb .choice button {
+  flex-direction: column; align-items: flex-start; justify-content: space-between;
+  gap: 16px; text-align: left;
+  min-height: 132px; padding: 18px;
+  border: 1.5px solid var(--onb-line); border-radius: 22px;
+  background: var(--onb-tilebg); color: var(--onb-tileink);
+  box-shadow: 0 1px 2px rgba(31,30,27,.05);
+  transition: transform .18s var(--ease), border-color .18s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease);
+}
+.onb .choice button:hover { border-color: var(--onb-tileink); background: var(--onb-tilebg); transform: translateY(-2px); }
+.onb .choice button:active { transform: scale(.99); }
+
+/* одиночная последняя плитка (3-я в цели) — на всю ширину, в ряд */
+.onb .choice button:nth-child(odd):last-child {
+  grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 0;
+}
+
+/* обводная иконка в круге */
+.onb .choice .c-ic {
+  width: 46px; height: 46px; border-radius: 50%; box-sizing: border-box;
+  border: 1.6px solid var(--onb-tileink); background: transparent;
+  color: var(--onb-tileink); flex-shrink: 0;
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.onb .choice .c-ic .icon { width: 23px; height: 23px; }
+.onb .choice .c-t { font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: inherit; }
+.onb .choice .c-d { font-size: 11.5px; line-height: 1.35; color: var(--onb-muted); margin-top: 3px; }
+
+/* выбранная плитка — монохромная инверсия */
+.onb .choice button.on {
+  background: var(--onb-onbg); border-color: transparent; color: var(--onb-ontext);
+  box-shadow: 0 10px 26px rgba(31,30,27,.18);
+}
+.onb .choice button.on .c-ic { border-color: var(--onb-ontext); color: var(--onb-ontext); background: transparent; }
+.onb .choice button.on .c-t { color: var(--onb-ontext); }
+.onb .choice button.on .c-d { color: var(--onb-onmuted); }
+
+/* ═══ ЭКРАН 2: пол — две плитки в том же языке ═══ */
+.onb .onb-seg-label { font-size: 10px; letter-spacing: .14em; margin-bottom: 10px; }
+.onb .seg-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  background: transparent; border: none; padding: 0; margin-bottom: 26px;
+}
+.onb .seg-row .preset {
+  flex-direction: column; gap: 12px; padding: 18px 0;
+  border: 1.5px solid var(--onb-line); border-radius: 22px;
+  background: var(--onb-tilebg); color: var(--onb-tileink);
+  font-family: var(--sans); font-weight: 700; font-size: 14px;
+  box-shadow: 0 1px 2px rgba(31,30,27,.05);
+  transition: transform .18s var(--ease), border-color .18s var(--ease), background .2s var(--ease), color .2s var(--ease);
+}
+.onb .seg-row .preset .icon {
+  width: 44px; height: 44px; box-sizing: border-box; display: block;
+  border: 1.6px solid var(--onb-tileink); border-radius: 50%; padding: 11px;
+  color: var(--onb-tileink);
+  transition: border-color .2s var(--ease), color .2s var(--ease);
+}
+.onb .seg-row .preset:hover { border-color: var(--onb-tileink); background: var(--onb-tilebg); transform: translateY(-2px); box-shadow: 0 1px 2px rgba(31,30,27,.05); }
+.onb .seg-row .preset.on {
+  background: var(--onb-onbg); border-color: transparent; color: var(--onb-ontext);
+  box-shadow: 0 10px 26px rgba(31,30,27,.18);
+}
+.onb .seg-row .preset.on .icon { border-color: var(--onb-ontext); color: var(--onb-ontext); background: transparent; }
+
+/* ─── Поля ввода — такие же кремовые плитки ─── */
+.onb .onb-field {
+  border: 1.5px solid var(--onb-line); border-radius: 18px;
+  background: var(--onb-tilebg);
+}
+.onb .onb-field label { font-size: 9.5px; letter-spacing: .14em; }
+.onb .onb-field:focus-within { border-color: var(--onb-accent); }
+
+/* ═══ ЭКРАН 4: инвертированная карточка результата ═══ */
+.onb .onb-result {
+  background: var(--onb-onbg); border-color: transparent;
+  border-radius: 24px; padding: 44px 24px;
+  box-shadow: 0 12px 30px rgba(31,30,27,.18);
+}
+.onb .onb-result .big { color: var(--onb-ontext); }
+.onb .onb-result .big small { color: var(--onb-onmuted); }
+.onb .onb-result .big #onbKcal { color: var(--onb-accent); }
+.onb .onb-result .cap { color: var(--onb-onmuted); }
+.onb .onb-result::before { background: var(--onb-accent); }
+.onb .onb-macros .om { border-radius: 18px; background: var(--onb-tilebg); border: 1.5px solid var(--onb-line); }
+
+/* ─── CTA: верхний регистр + стрелка ─── */
+.onb .onb-actions .cta {
+  text-transform: uppercase; letter-spacing: .05em; font-size: 14px;
+  border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.onb .onb-actions .cta::after { content: "\2192"; font-size: 16px; font-weight: 600; }
+.onb .onb-actions .onb-skip { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+
+
+/* ████████████████████████████████████████████████████████████████
+   ОНБОРДИНГ — «ЖИВОЕ КОЛЬЦО КАЛОРИЙ»
+   Кольцо-герой заполняется по шагам, красится в цвет цели,
+   в центре — контекст (иконка → итоговое число).
+   Цвет цели (--onb-live) протекает через карточки, кнопку и БЖУ.
+   ████████████████████████████████████████████████████████████████ */
+.onb { --onb-live: #CC785C; }
+
+/* прогресс-полоску заменяет кольцо */
+.onb .onb-prog { display: none; }
+
+/* ─── Кольцо ─── */
+.onb-ring { position: relative; width: 168px; height: 168px; margin: 2px auto 26px; }
+.onb-ring-svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
+.onb-ring-track { fill: none; stroke: var(--onb-line); stroke-width: 7; }
+.onb-ring-arc {
+  fill: none; stroke: var(--onb-live); stroke-width: 7; stroke-linecap: round;
+  stroke-dasharray: 326.73; stroke-dashoffset: 326.73;
+  transition: stroke-dashoffset .75s var(--spring), stroke .45s var(--ease);
+}
+.onb-ring-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  color: var(--onb-live); pointer-events: none;
+}
+.onb-ring-ic { width: 48px; height: 48px; color: inherit; stroke-width: 1.7; animation: ringPop .42s var(--spring) both; }
+.onb-ring-cap { margin-top: 9px; font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--onb-muted); animation: ringPop .42s var(--spring) both; }
+.onb-ring-num { animation: ringPop .42s var(--spring) both; }
+.onb-ring-num b { display: block; font-family: var(--serif); font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -.02em; color: inherit; }
+.onb-ring-num span { display: block; margin-top: 6px; font-family: var(--sans); font-size: 11px; font-weight: 500; color: var(--onb-muted); }
+@keyframes ringPop { from { opacity: 0; transform: scale(.62); } to { opacity: 1; transform: scale(1); } }
+
+/* заголовок — компактнее под кольцом */
+.onb h2 { align-self: flex-start; text-align: left; font-size: 26px; margin-bottom: 6px; }
+.onb .sub { text-align: left; align-self: flex-start; margin-bottom: 22px; }
+
+/* ─── Карточки выбора — компактные строки (кольцо — главное) ─── */
+.onb .choice { display: flex; flex-direction: column; gap: 10px; }
+.onb .choice button {
+  flex-direction: row; align-items: center; justify-content: flex-start;
+  gap: 14px; min-height: 0; padding: 14px 16px; border-radius: 16px;
+  text-align: left; background: var(--onb-surface); color: var(--onb-ink);
+  border: 1.5px solid var(--onb-line); box-shadow: none;
+}
+.onb .choice button:nth-child(odd):last-child { grid-column: auto; }
+.onb .choice button:hover { border-color: var(--onb-live); transform: none; }
+.onb .choice .c-ic { width: 40px; height: 40px; border: 1.6px solid var(--onb-line); color: var(--onb-ink); }
+.onb .choice .c-ic .icon { width: 20px; height: 20px; }
+.onb .choice .c-t { font-size: 14px; font-weight: 600; }
+.onb .choice .c-d { font-size: 11.5px; }
+.onb .choice button.on {
+  border-color: var(--onb-live);
+  background: color-mix(in srgb, var(--onb-live) 12%, var(--onb-surface));
+  color: var(--onb-ink); box-shadow: none;
+}
+.onb .choice button.on .c-ic { border-color: var(--onb-live); background: var(--onb-live); color: #FBFAF6; }
+.onb .choice button.on .c-t { color: var(--onb-ink); }
+.onb .choice button.on .c-d { color: var(--onb-muted); }
+
+/* ─── Пол: две плитки, в цвет цели ─── */
+.onb .seg-row .preset:hover { border-color: var(--onb-live); }
+.onb .seg-row .preset.on {
+  border-color: var(--onb-live);
+  background: color-mix(in srgb, var(--onb-live) 12%, var(--onb-surface));
+  color: var(--onb-ink);
+}
+.onb .seg-row .preset.on .icon { border-color: var(--onb-live); background: var(--onb-live); color: #FBFAF6; }
+.onb .onb-field:focus-within { border-color: var(--onb-live); }
+
+/* ─── Экран 4: число показывает кольцо, карточку упрощаем ─── */
+.onb-step:last-child .onb-result { background: transparent; border: none; box-shadow: none; padding: 0 0 4px; }
+.onb-step:last-child .onb-result::before { content: none; }
+.onb-step:last-child .onb-result .big { display: none; }
+.onb-step:last-child .onb-result .cap { color: var(--onb-muted); margin-top: 0; font-size: 12.5px; }
+.onb .onb-macros .om b { color: var(--onb-live); }
+
+/* ─── Кнопка — в цвет цели ─── */
+.onb .onb-actions .cta { background: var(--onb-live); box-shadow: 0 6px 16px color-mix(in srgb, var(--onb-live) 26%, transparent); }
+.onb .onb-actions .cta:hover { background: var(--onb-live); filter: brightness(.95); }
+.onb .onb-actions .cta:active { background: var(--onb-live); filter: brightness(.9); }
+
+
+/* ─── ФИКСЫ: выбор не дёргает соседние карточки + вернулась анимация ─── */
+.onb .choice button { transition: border-color .18s var(--ease), background .18s var(--ease), transform .22s var(--spring); }
+.onb .choice button:active { transform: scale(.98); }
+.onb .choice button.on { padding: 14px 16px; animation: choicePick .34s var(--spring); }
+@keyframes choicePick { 0% { transform: scale(1); } 45% { transform: scale(1.025); } 100% { transform: scale(1); } }
+
+/* ─── Степпер: больше расстояние между стрелками + больше зона нажатия ─── */
+.onb .field-row { gap: 12px; }
+.onb .stepper { gap: 12px; }
+.onb .stepper button { width: 30px; height: 22px; border-radius: 9px; background: color-mix(in srgb, var(--onb-line) 45%, transparent); color: var(--onb-muted); }
+.onb .stepper button:hover { color: var(--onb-live); background: color-mix(in srgb, var(--onb-live) 16%, transparent); }
+.onb .stepper button:active { transform: scale(.9); }
+.onb .stepper svg { width: 13px; height: 13px; }
+
+
+/* ─── ВАРИАНТ A: оранж — бренд, цвет цели — только тонкий акцент ─── */
+/* Цвет цели (--onb-live) остаётся только на: кольце, иконке в центре и подсветке выбранной карточки.
+   Всё остальное (CTA, поля, степпер, БЖУ) — всегда фирменный оранж. */
+.onb .onb-actions .cta { background: var(--onb-accent); box-shadow: 0 6px 16px color-mix(in srgb, var(--onb-accent) 26%, transparent); }
+.onb .onb-actions .cta:hover { background: var(--onb-accent-deep); filter: none; }
+.onb .onb-actions .cta:active { background: var(--onb-accent-deep); filter: none; }
+.onb .onb-field:focus-within { border-color: var(--onb-accent); }
+.onb .stepper button:hover { color: var(--onb-accent); background: color-mix(in srgb, var(--onb-accent) 16%, transparent); }
+.onb .onb-macros .om b { color: var(--onb-accent); }
+
+
+/* ─── ДАШБОРД-ГЕРОЙ: БЖУ вертикально рядом с «Осталось», «Осталось» — оранжевым ─── */
+.hero .hero-bfly .bw { opacity: .3; }
+.hero .hero-top { align-items: center; }
+
+/* Правая колонка: «Осталось» + БЖУ в один вертикальный столбик */
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.hero-meta .line:first-child {
+  align-items: baseline;
+  padding: 0;
+  border-bottom: none;
+}
+.hero-meta .line:first-child .k {
+  color: #989386;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hero-meta .line:first-child .v {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ochre);
+}
+
+/* «Спорт» — появляется при активности */
+.hero-meta #sportLine { padding: 4px 0 0; }
+.hero-meta #sportLine .k { color: #8E897C; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.hero-meta #sportLine .v { font-family: var(--serif); font-size: 14px; font-weight: 500; color: #9FD0C5 !important; }
+
+/* БЖУ — вертикальный столбик внутри правой колонки */
+.hero-meta .macros { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
+.hero-meta .macro { flex: none; min-width: 0; }
+
+/* ════════════════════════════════════════════════════════════
+   РЕЖИМ ИНТЕРВАЛЬНОГО ГОЛОДАНИЯ — фиолетовый акцент всего приложения
+   ════════════════════════════════════════════════════════════ */
+
+/* Переопределяем базовые токены акцента: все элементы, использующие --clay,
+   автоматически становятся фиолетовыми (кнопки, иконки, активные состояния и т.д.) */
+html.fasting-mode {
+  --clay: #8B5CF6;
+  --clay-deep: #7C3AED;
+  --clay-soft: #EDE9FE;
+}
+html[data-theme="dark"].fasting-mode {
+  --clay: #A78BFA;
+  --clay-deep: #B9A3FB;
+  --clay-soft: #2E2842;
+}
+
+/* CTA в обычном режиме имеет «зашитый» оранжевый верх градиента — переопределяем
+   под фиолетовый. :not(.done) — чтобы не перебить зелёную кнопку «Завершить голодание». */
+html.fasting-mode .cta:not(.done) {
+  background: linear-gradient(180deg, #9B7BF0, var(--clay)) !important;
+}
+html.fasting-mode .cta:not(.done):hover {
+  background: linear-gradient(180deg, #A98DF4, var(--clay-deep)) !important;
+}
+
+/* Плавный переход акцента при входе/выходе из режима. CSS-переменные сами по себе
+   не анимируются, поэтому на время смены навешиваем широкий transition. */
+html.accent-anim, html.accent-anim * {
+  transition:
+    background-color .6s var(--ease),
+    border-color .6s var(--ease),
+    color .5s var(--ease),
+    fill .6s var(--ease),
+    stroke .6s var(--ease),
+    box-shadow .6s var(--ease) !important;
+}
+
+/* ─── Карточка-таймер на дашборде: фокус только на таймере голодания ───
+   Убираем БЖУ и строку «осталось ккал» (.hero-meta), показываем чистый
+   блок с таймером (кольцо), схемой и подсказкой под фиолетовый акцент. */
+.hero .fast-hero-info { display: none; }
+.hero.fasting .hero-meta { display: none; }
+/* Блок таймера встаёт РЯДОМ с кольцом (как раньше БЖУ) — высота
+   карточки совпадает с карточкой калорий. Подложку-пилюлю убрали: текст просто фиолетовый. */
+.hero.fasting .fast-hero-info {
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  flex: 1; min-width: 0;
+}
+.fast-hero-info .fhi-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 12px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: #B9A3FB;
+}
+.fast-hero-info .fhi-chip b { font-weight: 800; letter-spacing: .04em; color: #CDBDFF; }
+.fast-hero-info .fhi-chip .icon { width: 14px; height: 14px; }
+.fast-hero-info .fhi-sub {
+  font-family: var(--serif); font-style: italic; font-size: 14px;
+  color: rgba(245,243,236,.74); line-height: 1.4;
+}
+/* Подсказка дня прячется на дашборде в режиме голодания */
+html.fasting-mode #dayHint { display: none; }
+
+/* Цифры таймера в кольце — каждая в своём «разряде» для независимой анимации.
+   Фиксированная ширина разряда исключает дрожание соседних цифр. */
+.ring.fasting .num { display: inline-flex; align-items: baseline; justify-content: center; }
+.ring.fasting .num .fd { display: inline-block; min-width: .56em; text-align: center; }
+.ring.fasting .num .fd.sep { min-width: .26em; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   КАРТОЧКИ ВЫБОРА v2 — «строка с радио-чеком»
+   Иконка на мягкой подложке цвета цели (--onb-live), справа —
+   радио-индикатор; выбранная карточка подсвечивается цветом цели.
+   Слой перекрывает предыдущие стили .choice / .seg-row .preset.
+   ════════════════════════════════════════════════════════════════ */
+.onb .choice { gap: 10px; }
+.onb .choice button {
+  position: relative;
+  gap: 13px;
+  padding: 13px 48px 13px 13px;
+  border-radius: 17px;
+  border: 1.5px solid var(--onb-line);
+  background: var(--onb-surface);
+  box-shadow: none;
+}
+/* Радио-индикатор справа */
+.onb .choice button::after {
+  content: ""; position: absolute; right: 15px; top: 50%;
+  width: 20px; height: 20px; margin-top: -10px; box-sizing: border-box;
+  border-radius: 50%; border: 1.7px solid var(--onb-line); background: transparent;
+  transition: border-color .18s var(--ease), background-color .18s var(--ease), transform .25s var(--spring);
+}
+.onb .choice button:hover {
+  border-color: color-mix(in srgb, var(--onb-live) 45%, var(--onb-line));
+  background: var(--onb-surface);
+  transform: none;
+}
+.onb .choice .c-ic {
+  width: 42px; height: 42px; border: none; border-radius: 13px;
+  background: color-mix(in srgb, var(--onb-live) 13%, transparent);
+  color: var(--onb-live);
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.onb .choice .c-ic .icon { width: 21px; height: 21px; }
+.onb .choice button.on {
+  padding: 13px 48px 13px 13px;
+  border-color: var(--onb-live);
+  background: color-mix(in srgb, var(--onb-live) 8%, var(--onb-surface));
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--onb-live) 13%, transparent);
+}
+.onb .choice button.on .c-ic { background: var(--onb-live); color: #FBFAF6; border: none; }
+.onb .choice button.on::after {
+  /* Геометрия продублирована полностью: более специфичные старые слои
+     (.on::after в base.css) иначе перебивают позицию/размер индикатора. */
+  content: "";
+  position: absolute; left: auto; right: 15px; top: 50%; bottom: auto;
+  width: 20px; height: 20px; margin: -10px 0 0; box-sizing: border-box;
+  border-radius: 50%; border: 1.7px solid var(--onb-live);
+  display: block; line-height: normal; font-size: 0; box-shadow: none;
+  animation: none; opacity: 1;
+  background: var(--onb-live) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBFAF6' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.8l5 5 10-11.4'/%3E%3C/svg%3E") center / 11px 11px no-repeat;
+  transform: scale(1.06);
+}
+
+/* ─── Пол: те же карточки, по две в ряд ─── */
+.onb .seg-row { margin-bottom: 26px; }
+.onb .seg-row .preset {
+  flex-direction: row; align-items: center; justify-content: center;
+  gap: 10px; padding: 14px 10px; border-radius: 17px;
+  border: 1.5px solid var(--onb-line); background: var(--onb-surface);
+  color: var(--onb-ink); box-shadow: none;
+}
+.onb .seg-row .preset .icon {
+  width: 36px; height: 36px; padding: 8px; border: none; border-radius: 12px;
+  background: color-mix(in srgb, var(--onb-live) 13%, transparent);
+  color: var(--onb-live);
+}
+.onb .seg-row .preset:hover {
+  border-color: color-mix(in srgb, var(--onb-live) 45%, var(--onb-line));
+  background: var(--onb-surface);
+  transform: none; box-shadow: none;
+}
+.onb .seg-row .preset.on {
+  border-color: var(--onb-live);
+  background: color-mix(in srgb, var(--onb-live) 8%, var(--onb-surface));
+  color: var(--onb-ink);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--onb-live) 13%, transparent);
+}
+.onb .seg-row .preset.on .icon { background: var(--onb-live); border: none; color: #FBFAF6; }
+
+/* ════════════════════════════════════════════════════════════════
+   ШАГ «О СЕБЕ» (data-step="1") — компактная вёрстка:
+   контента на этом шаге больше всего, поэтому кольцо и отступы
+   ужимаются, чтобы кнопка «Далее» была видна без скролла.
+   ════════════════════════════════════════════════════════════════ */
+.onb[data-step="1"] .onb-brand { margin-bottom: 18px; }
+.onb[data-step="1"] .onb-ring { width: 116px; height: 116px; margin: 0 auto 16px; }
+.onb[data-step="1"] .onb-ring-ic { width: 32px; height: 32px; }
+.onb[data-step="1"] .onb-ring-cap { margin-top: 5px; font-size: 9px; }
+.onb[data-step="1"] h2 { font-size: 23px; margin-bottom: 4px; }
+.onb[data-step="1"] .sub { margin-bottom: 14px; }
+.onb[data-step="1"] .onb-seg-label { margin-bottom: 8px; }
+.onb[data-step="1"] .seg-row { margin-bottom: 14px; gap: 10px; }
+.onb[data-step="1"] .seg-row .preset { padding: 11px 10px; }
+.onb[data-step="1"] .onb-grid { gap: 10px; }
+.onb[data-step="1"] .onb-field { padding: 11px 15px; }
+.onb[data-step="1"] .onb-field label { margin-bottom: 4px; }
+.onb[data-step="1"] .onb-field input { font-size: 18px; }
+.onb[data-step="1"] .onb-actions { margin-top: 14px; }
+
+/* ═══ Дашборд в режиме голодания v2: прогресс-полоска + «съедено» ═══ */
+.fast-hero-info .fhi-bar {
+  height: 5px; border-radius: 99px;
+  background: rgba(167,139,250,.18); overflow: hidden;
+}
+.fast-hero-info .fhi-bar i {
+  display: block; height: 100%; width: 0; border-radius: 99px;
+  background: linear-gradient(90deg, #8B5CF6, #C9B8FF);
+  transition: width .6s var(--ease);
+}
+.fast-hero-info .fhi-eaten { font-size: 11.5px; letter-spacing: .03em; color: rgba(245,243,236,.55); }
+.fast-hero-info .fhi-eaten b { color: rgba(245,243,236,.88); font-weight: 600; }
+
+/* Фикс цветов винстрика: в фиолетовом режиме фон бейджа перекрашивался
+   через --clay-soft в фиолетовый, а тень оставалась оранжевой — грязный
+   микс. Огонёк серии всегда остаётся тёплым. */
+html.fasting-mode .streak { background: #F3DCD2; color: #C4623F; }
+html[data-theme="dark"].fasting-mode .streak { background: #3E2B23; color: #E08A6A; }

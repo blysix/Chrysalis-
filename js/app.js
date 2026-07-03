@@ -23,6 +23,8 @@ function initApp() {
   if (typeof tgInit === 'function') tgInit();
   initDate();
   renderFoods();
+  // Скрытие клавиатуры при поиске еды на сенсорных устройствах
+  if (typeof initFoodSearchDismiss === 'function') initFoodSearchDismiss();
   renderRecipes();
   if (typeof renderProfile === 'function') renderProfile();
   renderStreak();

@@ -39,13 +39,14 @@ function profChange(kind, val) {
   const v = +val || 0;
   if (kind === 'kcal') STATE.goal = clamp(v || 2000, 1000, 5000);
   else if (kind === 'water') STATE.waterGoal = clamp(v || 8, 1, 16);
+  else if (kind === 'height') STATE.heightCm = v ? clamp(Math.round(v), 120, 230) : 0;
   else STATE.macroGoal[kind] = Math.max(0, Math.round(v));
   if (typeof refreshStreak === 'function') refreshStreak();
   if (typeof renderWater === 'function' && kind === 'water') renderWater();
   if (typeof renderStreak === 'function') renderStreak();
   renderProfile();
   if (typeof saveAppState === 'function') saveAppState();
-  toast('Цели обновлены');
+  toast(kind === 'height' ? 'Рост обновлён' : 'Цели обновлены');
 }
 
 /* Цели по дням недели: 0/null = как основная цель. */

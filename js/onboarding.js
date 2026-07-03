@@ -12,6 +12,8 @@ function startOnboarding() {
   const o = document.getElementById('onb');
   if (!o) { if (typeof startDash === 'function') startDash(); return; }
   o.classList.remove('hidden');
+  // Рост из профиля — чтобы «Пересчитать норму» не сбрасывал его на значение по умолчанию
+  if (STATE.heightCm) { const h = $('#onbHeight'); if (h) h.value = STATE.heightCm; }
   onbStep = 0;
   showOnbStep();
 }
@@ -69,6 +71,7 @@ function finishOnboarding() {
   const r = onbData._result || { kcal: 2000, p: 150, f: 67, c: 200 };
   STATE.goal = r.kcal;
   STATE.macroGoal = { p: r.p, f: r.f, c: r.c };
+  STATE.heightCm = onbData.height; // рост из мастера — в профиль (для ИМТ)
   STATE.onboarded = true;
   applyGoalsToProfile();
   closeOnboarding();
@@ -95,6 +98,7 @@ function applyGoalsToProfile() {
   set('goalF', STATE.macroGoal.f);
   set('goalC', STATE.macroGoal.c);
   set('goalWater', STATE.waterGoal);
+  set('goalHeight', STATE.heightCm || '');
   if (typeof renderWeekGoals === 'function') renderWeekGoals();
 }
 

@@ -103,7 +103,7 @@ function loadAppState() {
     const raw = JSON.parse(localStorage.getItem(PERSIST_KEYS.day) || 'null');
     if (!raw || !raw.state) return;
     const s = raw.state;
-    const carry = ['goal', 'macroGoal', 'waterGoal', 'onboarded', 'streak', 'bestStreak', 'streakFreezes', 'fasting', 'weekGoals', 'reminders', 'remindTimes', 'weightLog', 'plan', 'badges', 'earlyBird', 'workoutsTotal'];
+    const carry = ['goal', 'macroGoal', 'waterGoal', 'heightCm', 'onboarded', 'streak', 'bestStreak', 'streakFreezes', 'fasting', 'weekGoals', 'reminders', 'remindTimes', 'weightLog', 'plan', 'badges', 'earlyBird', 'workoutsTotal'];
     if (raw.date === persistTodayKey()) {
       // Тот же день — восстанавливаем всё (бережно к структуре meals)
       carry.concat(['water', 'burned', 'exerciseLog']).forEach(k => {

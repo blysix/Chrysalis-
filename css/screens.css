@@ -571,6 +571,19 @@ html.fasting-mode .meals-lock {
 .w-row b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .w-row .w-del { width: 22px; height: 22px; border-radius: 50%; border: none; background: none; color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; }
 .w-row .w-del:hover { color: var(--clay-deep); }
+/* Строка ИМТ в карточке веса: точка-индикатор + число + категория ВОЗ */
+.w-bmi { display: flex; align-items: center; gap: 8px; padding: 9px 0 8px; border-top: 1px dashed var(--hairline); font-size: 12px; }
+.w-bmi span { color: var(--muted); }
+.w-bmi b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.w-bmi .bmi-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.w-bmi .bmi-dot.good { background: var(--sage); }
+.w-bmi .bmi-dot.warn { background: var(--ochre); }
+.w-bmi .bmi-dot.bad { background: var(--clay); }
+.w-bmi .bmi-cat { margin-left: auto; font-style: normal; font-weight: 600; font-size: 11.5px; }
+.w-bmi .bmi-cat.good { color: var(--sage-ink); }
+.w-bmi .bmi-cat.warn { color: var(--ochre-ink); }
+.w-bmi .bmi-cat.bad { color: var(--clay-deep); }
+.w-bmi .bmi-link { margin-left: auto; font-weight: 600; color: var(--clay-deep); cursor: pointer; }
 
 /* ─── Время напоминаний ─── */
 .remind-times { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 6px; }

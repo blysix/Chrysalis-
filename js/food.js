@@ -125,6 +125,36 @@ function filterFoods(v) {
   renderFoods();
 }
 
+/* ─── Клавиатура на мобильных ───
+   На iPhone/Android клавиатуру после поиска трудно скрыть:
+   Enter/«Найти» и тап/скролл вне поля снимают фокус (blur → клавиатура прячется).
+   На устройствах без тач-экрана (десктопный Telegram, браузер с мышью)
+   тач-обработчики не вешаются вовсе — поведение там не меняется.
+   Автофокуса у поиска нет: go('add') только рисует список, поле не фокусируется. */
+function foodSearchKey(e) {
+  if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+}
+
+function initFoodSearchDismiss() {
+  if (!(('ontouchstart' in window) || navigator.maxTouchPoints > 0)) return; // только сенсорные
+  const focusedSearch = () => {
+    const inp = document.getElementById('foodSearch');
+    return inp && document.activeElement === inp ? inp : null;
+  };
+  // Скролл списка результатов прячет клавиатуру
+  const list = document.getElementById('foodList');
+  if (list) list.addEventListener('scroll', () => {
+    const inp = focusedSearch();
+    if (inp) inp.blur();
+  }, { passive: true });
+  // Тап вне поля ввода прячет клавиатуру
+  const screen = document.getElementById('s-add');
+  if (screen) screen.addEventListener('touchstart', (e) => {
+    const inp = focusedSearch();
+    if (inp && !(e.target.closest && e.target.closest('.search-input'))) inp.blur();
+  }, { passive: true });
+}
+
 /* ─── Порция ─── */
 function openPortion(i) {
   curFood = FOODS[i];

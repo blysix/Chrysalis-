@@ -59,7 +59,44 @@ function renderWeight() {
       '<circle cx="' + lastP[0].toFixed(1) + '" cy="' + lastP[1].toFixed(1) + '" r="3.5" fill="var(--sage-ink)"/>' +
     '</svg>' +
     '<div class="w-range"><span>мин ' + wFmt(min) + '</span><span>макс ' + wFmt(max) + '</span></div>' +
+    bmiRowHtml(cur) +
     rows;
+}
+
+/* ─── ИМТ (BMI) ───
+   Считается от последней записи веса и роста из профиля (STATE.heightCm):
+   вес / (рост_в_метрах)². Категории строго по ВОЗ; категорию берём от
+   округлённого значения, чтобы подпись всегда совпадала с показанным числом.
+   Пересчёт автоматический: renderWeight() зовётся после каждого взвешивания
+   (saveWeight/deleteWeight) и при смене роста (profChange → renderProfile). */
+function bmiCategory(v) {
+  if (v < 18.5) return { t: 'недостаток веса', c: 'bad' };
+  if (v < 25) return { t: 'норма', c: 'good' };
+  if (v < 30) return { t: 'избыточный вес', c: 'warn' };
+  return { t: 'ожирение', c: 'bad' };
+}
+
+function bmiRowHtml(curWeight) {
+  const h = +STATE.heightCm || 0;
+  if (!h) {
+    // Мягкая заглушка: рост ещё не указан — ведём к полю в профиле
+    return '<div class="w-bmi"><span>ИМТ</span>' +
+      '<b class="bmi-link" onclick="bmiFocusHeight()">Укажи рост в профиле</b></div>';
+  }
+  const m = h / 100;
+  const v = Math.round(curWeight / (m * m) * 10) / 10;
+  const cat = bmiCategory(v);
+  return '<div class="w-bmi"><i class="bmi-dot ' + cat.c + '"></i><span>ИМТ</span>' +
+    '<b>' + wFmt(v) + '</b><em class="bmi-cat ' + cat.c + '">' + cat.t + '</em></div>';
+}
+
+/* Заглушка «Укажи рост в профиле»: поле роста — на этом же экране, чуть выше карточки. */
+function bmiFocusHeight() {
+  go('profile');
+  const el = document.getElementById('goalHeight');
+  if (!el) return;
+  try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { el.scrollIntoView(); }
+  setTimeout(() => el.focus(), 350);
 }
 
 function openWeightModal() {
